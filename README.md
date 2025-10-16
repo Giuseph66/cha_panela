@@ -16,7 +16,7 @@ Plataforma completa para gerenciar convites de chá de panela com lista de prese
 
 ### Painel Administrativo
 
-- ✅ Login demo (credenciais: `admin@example.com` / `admin123`)
+- ✅ Login com credenciais fixas (`admingiuseph@gmail.com` / `ctpjesusateu123`)
 - ✅ Dashboard com estatísticas e analytics
 - ✅ CRUD completo de convites, convidados e presentes
 - ✅ Geração de links únicos para cada convidado
@@ -80,7 +80,7 @@ O projeto estará disponível em [http://localhost:3000](http://localhost:3000)
 Para facilitar os testes, você pode popular o sistema com dados de demonstração. Crie um convidado e alguns presentes executando o seguinte no console do navegador (após abrir a aplicação):
 
 1. Acesse http://localhost:3000/admin/login
-2. Faça login com `admin@example.com` / `admin123`
+2. Faça login com `admingiuseph@gmail.com` / `ctpjesusateu123`
 3. Use a interface para criar convites, convidados e presentes
 
 Ou importe e execute a função seed programaticamente.
@@ -129,11 +129,11 @@ cha-de-panela/
 - **Gradientes**: Rosa → Azul
 - **Acessibilidade**: Contraste AA
 
-## 🔐 Credenciais Demo
+## 🔐 Credenciais do Sistema
 
 ### Admin
-- **Email**: `admin@example.com`
-- **Senha**: `admin123`
+- **Email**: `admingiuseph@gmail.com`
+- **Senha**: `ctpjesusateu123`
 
 ## 🔮 Integrações Futuras
 

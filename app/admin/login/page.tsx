@@ -13,8 +13,10 @@ export default function AdminLoginPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Demo credentials
-    if (email === 'admin@example.com' && password === 'admin123') {
+    // Credenciais fixas do sistema
+    // Email: adminjosepe@gmail.com
+    // Senha: ctpjesusateu123
+    if (email === 'admingiuseph@gmail.com' && password === 'ctpjesusateu123') {
       if (typeof window !== 'undefined') {
         localStorage.setItem('admin_logged_in', 'true');
       }
@@ -32,14 +34,6 @@ export default function AdminLoginPage() {
           <p className="text-gray-600">Faça login para gerenciar convites</p>
         </div>
 
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6 flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
-          <div className="text-sm text-yellow-800">
-            <strong>Modo Demo:</strong> Use <code className="bg-yellow-100 px-1 rounded">admin@example.com</code> / <code className="bg-yellow-100 px-1 rounded">admin123</code>
-            <br />
-            <span className="text-xs">Autenticação demo; conectar ao Firebase Auth no futuro.</span>
-          </div>
-        </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>

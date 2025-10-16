@@ -8,7 +8,6 @@ import { GiftItem, Guest } from '@/lib/types';
 import { generateId } from '@/lib/utils';
 import { Save, ArrowLeft, X } from 'lucide-react';
 import Link from 'next/link';
-import { extractProductFromUrl } from '@/lib/extrair';
 
 export default function GiftFormPage() {
   const router = useRouter();
@@ -86,20 +85,59 @@ export default function GiftFormPage() {
 
   const handleCompleteFromLink = async () => {
     const url = (formData.linkUrl || '').trim();
-    if (!url) return;
+    console.log('🔍 handleCompleteFromLink iniciado:', { url, hasUrl: !!url });
+    
+    if (!url) {
+      console.log('❌ URL vazia, retornando');
+      return;
+    }
+    
     try {
+      console.log('⏳ Iniciando processo de extração...');
       setCompleting(true);
-      const data = await extractProductFromUrl(url);
-      setFormData(prev => ({
-        ...prev,
-        title: data.title || prev.title,
-        price: (data.price != null ? data.price : prev.price) || 0,
-        imageUrl: data.imageUrl || prev.imageUrl,
-      }));
+      
+      console.log('📡 Fazendo requisição para /api/extract-product');
+      const response = await fetch('/api/extract-product', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ url }),
+      });
+      
+      console.log('📨 Resposta recebida:', { 
+        status: response.status, 
+        ok: response.ok,
+        statusText: response.statusText 
+      });
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('❌ Erro na resposta:', errorText);
+        throw new Error(`Erro na API: ${response.status} ${response.statusText}`);
+      }
+      
+      const data = await response.json();
+      console.log('✅ Dados extraídos:', data);
+      
+      setFormData(prev => {
+        const newData = {
+          ...prev,
+          title: data.title || prev.title,
+          price: (data.price != null ? data.price : prev.price) || 0,
+          imageUrl: data.imageUrl || prev.imageUrl,
+        };
+        console.log('📝 FormData atualizado:', newData);
+        return newData;
+      });
+      
+      console.log('🎉 Processo concluído com sucesso!');
     } catch (e) {
-      console.error('Erro ao completar dados do produto:', e);
-      alert('Não foi possível completar os dados do produto.');
+      console.error('💥 Erro ao completar dados do produto:', e);
+      const errorMessage = e instanceof Error ? e.message : 'Erro desconhecido';
+      alert(`Erro ao completar dados do produto: ${errorMessage}`);
     } finally {
+      console.log('🏁 Finalizando processo...');
       setCompleting(false);
     }
   };
